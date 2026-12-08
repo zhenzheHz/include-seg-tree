@@ -21,7 +21,7 @@
 ## Official Contests
 
 | Date | Contest | Rank | Solved | Penalty | Result | Codebook |
-| :-- | :-- | --: | --: | --: | :-- | :-: |
+| :--: | :-- | :--: | :--: | :--: | :--: | :--: |
 | 2026-09-19 | TOPC | 29 | 5 / 12 | 329 | Silver Medal | — |
 | 2026-10-03 | NCPC Preliminary | 30 | 3 / 6 | 376 | Advanced | [PDF](<Codebook(NCPC Pre).pdf>) |
 | 2026-10-18 | NCPC Final | 23 | 3 / 14 | 428 | Honorable Mention | [PDF](<Codebook(NCPC Final).pdf>) |
@@ -32,7 +32,7 @@
 ## Virtual Contests
 
 | Date | Contest | Est. Rank | Solved | Penalty |
-| :-- | :-- | --: | --: | --: |
+| :--: | :-- | :--: | :--: | :--: |
 | 2026-10-15 | ICPC 2023 Taoyuan | — | 8 / 13 | — |
 | 2026-10-22 | ICPC 2025 Manila | — | 4 / 13 | — |
 | 2026-10-29 | ICPC 2025 Jakarta | 17 | 5 / 13 | 498 |
@@ -62,16 +62,3 @@
     └── tex/                    LaTeX sources for the PDF
 ```
 
-<details>
-<summary><b>Building the codebook</b></summary>
-
-<br>
-
-Requires XeLaTeX (MacTeX / TeX Live).
-
-```bash
-cd Templates/tex
-latexmk -xelatex icpc_codebook_nophoto.tex
-```
-
-</details>
