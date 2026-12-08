@@ -1,0 +1,53 @@
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# C++ build output
+a
+a.out
+*.o
+*.exe
+*.dSYM/
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+
+# Privacy: no member photos in the repo.
+#   Codebook(<contest>).pdf         no photos  -> published
+#   Codebook_formal_<contest>.pdf   with photos, for printing -> never published
+# Every other PDF is ignored by default.
+Templates/Photo/
+# No image files of any kind are published (incl. Pray for AC).
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.pdf
+!/Codebook(*).pdf
+Codebook_formal_*.pdf
+
+# Local-only folders
+/RomanceNa/
+/NoPhoto/
+
+# Build PDFs from LaTeX (released PDFs live in the repo root)
+Templates/tex/*.pdf
+
+# Local testing
+Library_Test/

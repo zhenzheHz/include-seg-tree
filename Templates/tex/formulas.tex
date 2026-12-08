@@ -1,0 +1,126 @@
+\section{Formulas \& Tables}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\newcolumntype{L}{>{\bfseries}l}
+
+\subsection{Complexity (1 sec $\approx 10^8$)}
+\noindent\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+$n\le$ & 11 & 20 & 400 & 5000 & $10^5$ & $10^6$ & $10^8$ & $10^{18}$\\
+\midrule
+& $n!$ & $2^n n$ & $n^3$ & $n^2$ & $n\sqrt n$ & $n\log n$ & $n$ & $\log n$\\
+\bottomrule
+\end{tabular*}
+
+\subsection{Constants}
+\noindent\begin{tabularx}{\columnwidth}{@{}L X@{}}
+\toprule
+常用模數 & $10^9+7$, $998244353=119\cdot2^{23}+1$ (NTT, $g=3$)\\
+階乘上限 & int32: $12!$;\quad int64: $20!$\\
+$\binom{n}{n/2}$ 上限 & int32: $\binom{33}{16}$;\quad int64: $\binom{66}{33}$\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Primes}
+\noindent\begin{tabularx}{\columnwidth}{@{}L X@{}}
+\toprule
+質數個數 & $\pi(10^3)=168$, $\pi(10^4)=1229$, $\pi(10^5)=9592$, $\pi(10^6)=78498$\newline $\pi(10^7)=664579$, $\pi(10^9)\approx5\cdot10^7$; 大約 $n/\ln n$\\
+\midrule
+質數間距 & $10^9$ 內相鄰質數差 $\le 282$, $10^{18}$ 內 $<1500$\newline Bertrand: $n$ 和 $2n$ 之間一定有質數\\
+\midrule
+質因數 & $10^9$ 內最多 9 個相異質因數, $10^{18}$ 內最多 15 個\newline 只有一個 $>\sqrt n$ 的質因數 (最多一次)\\
+\midrule
+Goldbach & $\ge4$ 的偶數 = 兩質數和；$\ge 7$ 的奇數 = 三質數和 (構造題)\\
+\midrule
+Fermat & $p$ 質數: $a^{p-1}\equiv1$, 反元素 $a^{-1}\equiv a^{p-2}\pmod p$\\
+\midrule
+Euler & $\gcd(a,m)=1$: $a^{\varphi(m)}\equiv1$；$\varphi(n)=n\prod_{p\mid n}(1-\frac1p)$, $\sum_{d\mid n}\varphi(d)=n$\\
+\midrule
+約數 & $n=\prod p_i^{e_i}$: $d(n)=\prod(e_i+1)$, $\sigma(n)=\prod\frac{p_i^{e_i+1}-1}{p_i-1}$\\
+\midrule
+gcd & $\gcd(a,b)=\gcd(a,b-a)$, 連續兩數互質；$\gcd(F_m,F_n)=F_{\gcd(m,n)}$\newline $ax+by$ ($\gcd(a,b)=1$, $x,y\ge0$) 湊不出的最大數 $ab-a-b$\\
+\midrule
+整除分塊 & $\lfloor n/i\rfloor$ 只有 $O(\sqrt n)$ 種值: \texttt{for(l=1;l<=n;l=r+1) r=n/(n/l);}\\
+\midrule
+Wilson & $p$ 質數 $\iff (p-1)!\equiv-1\pmod p$\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Primes near $10^k$}
+表中為 $p-10^k$；$-$: 最大的 $p<10^k$，$+$: 最小的 $p>10^k$\\[1pt]
+\noindent\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrr|rrr|rrr@{}}
+\toprule
+$k$&$-$&$+$&$k$&$-$&$+$&$k$&$-$&$+$\\\midrule
+3&$-3$&9&9&$-63$&7&15&$-11$&37\\
+4&$-27$&7&10&$-33$&19&16&$-63$&61\\
+5&$-9$&3&11&$-23$&3&17&$-3$&3\\
+6&$-17$&3&12&$-11$&39&18&$-11$&3\\
+7&$-9$&19&13&$-29$&37&&&\\
+8&$-11$&7&14&$-27$&31&&&\\
+\bottomrule
+\end{tabular*}
+
+\subsection{Most Divisors up to $10^k$}
+\noindent\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrr|rrr@{}}
+\toprule
+$k$&$n$&$d(n)$&$k$&$n$&$d(n)$\\\midrule
+3&840&32&11&97772875200&4032\\
+4&7560&64&12&963761198400&6720\\
+5&83160&128&13&9316358251200&10752\\
+6&720720&240&14&97821761637600&17280\\
+7&8648640&448&15&866421317361600&26880\\
+8&73513440&768&16&8086598962041600&41472\\
+9&735134400&1344&17&74801040398884800&64512\\
+10&6983776800&2304&18&897612484786617600&103680\\
+\bottomrule
+\end{tabular*}
+
+\subsection{Sequences ($n=0,1,2,\dots$)}
+\noindent\begin{tabularx}{\columnwidth}{@{}L X@{}}
+\toprule
+Catalan & 1 1 2 5 14 42 132 429 1430 4862 16796\\
+Bell & 1 1 2 5 15 52 203 877 4140 21147 115975\\
+錯排 $D_n$ & 1 0 1 2 9 44 265 1854 14833 133496\\
+分拆 $p(n)$ & 1 1 2 3 5 7 11 15 22 30 42; $p(50)=204226$\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Combinatorics}
+\noindent\begin{tabularx}{\columnwidth}{@{}L X@{}}
+\toprule
+基本 & 排列 $P(n,k)=\frac{n!}{(n-k)!}$, 組合 $\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}=\binom{n}{n-k}$\newline 有重複元素的排列 $\frac{n!}{k_1!k_2!\cdots}$；環狀排列 $(n-1)!$\\
+\midrule
+插板 & $x_1+\dots+x_k=n$: $x_i\ge0$ 有 $\binom{n+k-1}{k-1}$ 種, $x_i\ge1$ 有 $\binom{n-1}{k-1}$ 種\newline $n$ 種東西可重複取 $k$ 個: $\binom{n+k-1}{k}$\\
+\midrule
+二項式 & $\sum_k\binom nk=2^n$, $\sum_k(-1)^k\binom nk=0$, $\sum_k k\binom nk=n2^{n-1}$\newline $\sum_{i=0}^{n}\binom{i}{k}=\binom{n+1}{k+1}$；$\sum_i\binom{m}{i}\binom{n}{k-i}=\binom{m+n}{k}$\\
+\midrule
+排容 & $|A_1\cup\dots\cup A_n|=\sum|A_i|-\sum|A_i\cap A_j|+\dots$\newline 「都不滿足」$=\sum_{S}(-1)^{|S|}\,|\bigcap_{i\in S}A_i|$\\
+\midrule
+網格路徑 & $(0,0)\to(a,b)$ 只往右/上: $\binom{a+b}{a}$；不越過 $y=x$: Catalan\\
+\midrule
+Catalan & $C_n=\frac{1}{n+1}\binom{2n}{n}=\binom{2n}{n}-\binom{2n}{n+1}$\newline 合法括號序列、$n$ 點二元樹、凸 $n+2$ 邊形三角剖分\\
+\midrule
+錯排 & 沒有人在自己位置: $D_n=(n-1)(D_{n-1}+D_{n-2})$\\
+\midrule
+Stirling 2 & $n$ 個分成 $k$ 個非空集合: $S(n,k)=S(n-1,k-1)+kS(n-1,k)$\newline 分成任意組 (Bell): $B_n=\sum_k S(n,k)$\\
+\midrule
+Lucas & $p$ 小質數: $\binom{n}{m}\equiv\binom{n\bmod p}{m\bmod p}\binom{\lfloor n/p\rfloor}{\lfloor m/p\rfloor}\pmod p$\\
+\midrule
+Cayley & $n$ 點有標號的樹有 $n^{n-2}$ 棵\\
+\midrule
+鴿籠 & $n+1$ 個東西放 $n$ 格, 有一格 $\ge2$；前綴和 mod $n$ 必有兩個相同\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Sums}
+\noindent\begin{tabularx}{\columnwidth}{@{}L X@{}}
+\toprule
+冪和 & $\sum i=\frac{n(n+1)}2$, $\sum i^2=\frac{n(n+1)(2n+1)}{6}$, $\sum i^3=\left(\frac{n(n+1)}{2}\right)^2$\\
+\midrule
+等比 & $\sum_{i=0}^{n}r^i=\frac{r^{n+1}-1}{r-1}$\\
+\midrule
+調和 & $\sum_{i=1}^n\frac1i\approx\ln n$ (枚舉倍數 $O(n\log n)$ 的原因)\\
+\bottomrule
+\end{tabularx}
+\normalsize

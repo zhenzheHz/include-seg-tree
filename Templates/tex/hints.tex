@@ -1,0 +1,42 @@
+\section{Problem-Solving Hints}
+\footnotesize
+\subsection{看範圍}
+\begin{itemize}[leftmargin=1em,nosep]
+\item $n\le 10$: 全排列 / 暴力搜尋；$n\le 20$: bitmask DP、枚舉子集；$n\le 40$: 折半枚舉
+\item $n\le 500$: $O(n^3)$, Floyd、區間 DP；$n\le 5000$: $O(n^2)$ DP
+\item $n\le 10^6$: 排序、二分、雙指標、前綴和、BIT/線段樹、單調堆疊
+\item $n\le 10^{18}$: 公式、矩陣快速冪、數位 DP、二分、打表找規律
+\item 值域小或總和小: 以值為狀態 (背包)；某個參數特別小 ($k\le 20$): 把它放進狀態
+\end{itemize}
+
+\subsection{看關鍵字}
+\begin{itemize}[leftmargin=1em,nosep]
+\item 最大值最小化 / 最小值最大化 / 第 $k$ 小: 二分答案 + 貪心檢查
+\item 字典序最小: 逐位貪心, 每位選最小且「後面還做得完」的；DP 定義成後綴
+\item 輸出任一合法解 (構造): 先暴力跑小 $n$ 找規律；試排序、奇偶、極端情況
+\item 計數 mod $p$: 組合數、DP、排容；算每個元素的貢獻再加總
+\item 期望值: 期望線性拆貢獻；或設 $E[x]$ 由終點往回推
+\item 兩人輪流、最佳策略: 必勝/必敗 DP、SG；先打表找規律
+\item 區間詢問: 前綴和、Sparse Table、BIT、線段樹；可離線就排序 + BIT 或莫隊
+\item 區間修改: 差分 (只問一次)、lazy 線段樹
+\item 所有子陣列的和/個數: 固定右端點, 用 map 或前綴和統計
+\item 所有子陣列 max/min 的和: 單調堆疊求每個數當 max 的範圍
+\item 合併/連通: DSU；只有刪邊: 時間倒過來變加邊
+\item 邊權只有 0/1: 0-1 BFS；多個起點: 全部一起放進佇列
+\item 樹上路徑: LCA + 樹上前綴和；「每個點當根」: 換根 DP
+\item 操作順序任意 / 能否變成: 找不變量 (奇偶、總和 mod $k$、xor)
+\item 互相衝突二選一: 2-SAT；分兩組: 二分圖染色 / 匹配
+\item $|a_i-x|$ 總和最小: 中位數；曼哈頓距離: 轉 $(x+y,\ x-y)$
+\item gcd / 約數: $10^9$ 內約數最多 1344 個；枚舉倍數 $O(n\log n)$
+\item 「對每個 $x$ 求答案」太慢: 反過來對每個 $y$ 算它影響哪些 $x$
+\end{itemize}
+
+\subsection{WA / TLE 檢查}
+\begin{itemize}[leftmargin=1em,nosep]
+\item 多筆測資: 每筆都要清空 (只清到 $n$, 不要 memset 整個大陣列)
+\item 溢位: 相乘前先 mod；\texttt{1 << 40} 要寫 \texttt{1LL << 40}；INF 相加會爆
+\item 邊界: $n=1$、全部相同、答案為 0 / 不存在、1-based 或 0-based
+\item 讀題: 輸出格式、是否需要最簡分數、是否允許任意解
+\item 還是錯: 寫暴力 + 隨機測資對拍 (\texttt{slow})
+\end{itemize}
+\normalsize

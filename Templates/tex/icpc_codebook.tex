@@ -1,0 +1,84 @@
+% ICPC Codebook -- compile from this directory with: latexmk -xelatex icpc_codebook.tex
+% (latexmkrc raises TeX memory: listings + CJK use ~4M words per page)
+\documentclass[a4paper,landscape,8pt]{extarticle}
+\usepackage[a4paper,landscape,top=11mm,bottom=6mm,left=5mm,right=5mm,headsep=2mm,headheight=10pt,footskip=3pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\setmainfont{Times New Roman}
+\setmonofont{Menlo}[Scale=1.00]
+\setCJKmainfont[Path=/System/Library/AssetsV2/com_apple_MobileAsset_Font7/3a9dbc8ddc8b85f43055a28fb5d551e905d43de2.asset/AssetData/]{LiHeiPro.ttf}
+\setCJKmonofont[Scale=1.00,Path=/System/Library/AssetsV2/com_apple_MobileAsset_Font7/3a9dbc8ddc8b85f43055a28fb5d551e905d43de2.asset/AssetData/]{LiHeiPro.ttf}
+\setlength{\columnsep}{3mm}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\definecolor{CodeBlue}{HTML}{0000C0}
+\definecolor{CodeGreen}{HTML}{047A31}
+\definecolor{CodeRed}{HTML}{A11A1A}
+\definecolor{RuleGray}{HTML}{9A9A9A}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdftitle={ICPC Codebook}}
+
+\lstdefinestyle{icpc}{
+  language=C++, basicstyle=\fontsize{7}{7.6}\selectfont\ttfamily,
+  keywordstyle=\bfseries\color{CodeBlue}, commentstyle=\color{CodeRed},
+  stringstyle=\color{CodeGreen}, showstringspaces=false,
+  tabsize=4, columns=fullflexible, keepspaces=true,
+  breaklines=true, breakatwhitespace=false, postbreak=\mbox{$\hookrightarrow$},
+  frame=l, framerule=0.4pt, rulecolor=\color{RuleGray}, framesep=2pt, xleftmargin=3pt,
+  aboveskip=1pt, belowskip=2pt,
+  morekeywords={constexpr,int64_t,int32_t,__int128}
+}
+\lstset{style=icpc}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}[\vspace{-2pt}\rule{\columnwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{2pt}{0pt}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftbeforesecskip}{0pt}
+\renewcommand{\cftsubsecindent}{1em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\ttfamily\normalsize National Cheng Kung University, \#include \textless seg\_tree\textgreater}
+\fancyhead[R]{\ttfamily\normalsize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\makeatletter\let\ps@plain\ps@fancy\makeatother
+
+\newcommand{\inputcode}[2]{\subsection{#1}\lstinputlisting{#2}}
+\newcommand{\inputimage}[2]{\subsection{#1}\begin{center}\includegraphics[width=0.8\columnwidth,height=45mm,keepaspectratio]{#2}\end{center}}
+\newcommand{\memberphoto}[2]{%
+  \begin{minipage}[t]{0.235\columnwidth}\centering
+  \includegraphics[width=\linewidth,height=24mm,keepaspectratio]{#1}\\[-1pt]
+  {\small\ttfamily #2}\end{minipage}}
+
+\begin{document}
+\begin{multicols*}{3}
+\ifdefined\nophoto\else % icpc_codebook_nophoto.tex 定義 \nophoto -> 不放照片
+\noindent\memberphoto{../Photo/ysh2_crop.jpg}{ysh}\hfill
+\memberphoto{../Photo/zhenzhe2_crop.jpg}{zhenzhe}\hfill
+\memberphoto{../Photo/RainYang2_crop.jpg}{RainYang}\hfill
+\memberphoto{../Photo/quayquay.jpg}{Accepted}
+\vspace{2pt}
+\fi
+{\small\tableofcontents}
+\input{content.tex}
+\end{multicols*}
+\end{document}

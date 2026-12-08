@@ -1,0 +1,16 @@
+set et nu cin ls=2 ts=4 sw=4 sts=4 ttm=100
+set ai hls is mouse=a bg=dark
+syntax on
+colorscheme elflord
+" desert, habamax, evening
+set wildmenu
+set wildmode=longest:full,full
+set completeopt=menuone,noinsert,noselect
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+imap kk <Esc>
+inoremap ( ()<Esc>i
+inoremap [ []<Esc>i
+inoremap " ""<Esc>i
+inoremap ' ''<Esc>i
+inoremap {<CR> {<CR>}<Esc>ko

@@ -1,0 +1,2 @@
+# listings + xeCJK use ~4M words of TeX memory per page, above the 5M default
+$ENV{'extra_mem_bot'} = '20000000';
