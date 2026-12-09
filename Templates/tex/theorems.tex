@@ -1,0 +1,69 @@
+\section{Theorems}
+% 每條: 藍字 = 名稱 + 敘述; 紅字標籤: 認題 (題目長相) / 搭配 (用哪個模板) / 做法 / 例 / 注意
+\begingroup
+\footnotesize\raggedright
+\newenvironment{thms}{\begin{list}{}{\setlength{\leftmargin}{3.1em}%
+  \setlength{\itemindent}{-3.1em}\setlength{\listparindent}{0pt}%
+  \setlength{\itemsep}{1.6pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}}}%
+  {\end{list}}
+% 名稱靠最左, 其餘內容 (含標籤後的文字、換行) 都對齊在 3.1em
+\newcommand{\thm}[1]{\item\textbf{\textcolor{CodeBlue}{#1}}\enspace}
+\newcommand{\tg}[1]{\par\hspace*{-2.5em}%
+  \makebox[2.5em][l]{\textbf{\textcolor{CodeRed}{#1}}}}
+
+\subsection{Graph Basics}
+\begin{thms}
+\thm{握手定理} 度數總和 $=2E$, 所以奇度點一定有偶數個
+\thm{樹} $n$ 點的樹: 連通且 $n-1$ 條邊 $\iff$ 無環且 $n-1$ 條邊 $\iff$ 任兩點恰一條路徑。加一條邊剛好產生一個環
+\tg{做法} 直徑: 任一點 BFS 到最遠點 $u$, 再從 $u$ BFS 到最遠點 $v$, $u$--$v$ 就是直徑 (邊權非負)
+\thm{二分圖} 可以黑白二染色 $\iff$ 沒有奇數長度的環
+\tg{搭配} Bipartite Check；邊一條條加進來: DSU 多記「和根同色/異色」
+\thm{DAG} 有拓撲序 $\iff$ 沒有有向環。DAG 上最長路、路徑數: 依拓撲序 DP
+\tg{搭配} Topological Sort；有環就先 SCC 縮點變 DAG
+\thm{最短路} Dijkstra 不能有負邊。邊權只有 0/1: 0-1 BFS (deque, 0 放前 1 放後)。Bellman-Ford 跑 $n-1$ 輪收斂, 第 $n$ 輪還能更新 $\Rightarrow$ 有負環
+\tg{注意} 「最多經過 $k$ 條邊」: Bellman-Ford 只跑 $k$ 輪, 每輪用上一輪的 dist 複本
+\thm{MST} 切割性質: 跨過任一切割的最小邊一定在某棵 MST。環性質: 環上唯一最大的邊一定不在 MST
+\tg{推論} MST 也讓「最大邊」最小。$u,v$ 間所有路徑「最大邊」的最小值 = MST 上 $u$--$v$ 路徑的最大邊
+\tg{搭配} Disjoint Set Union (Kruskal)、Kruskal Reconstruction Tree
+\thm{Euler} 無向連通圖最少加 (奇度點數$/2$) 條邊才有 Euler 迴路
+\thm{平面圖} 連通: $V-E+F=2$ ($F$ 含外面那塊)；$c$ 個連通塊: $V-E+F=1+c$
+\tg{用途} 數線段把平面切成幾塊: 交點也算點, 算出 $V$、$E$ 代公式
+\end{thms}
+
+\subsection{Matching \& Flow}
+\begin{thms}
+\thm{K\"onig} 二分圖: 最大匹配 = 最小點覆蓋, 最大獨立集 $=n-$ 最大匹配
+\tg{認題} 用最少的「整列或整行」蓋住格子上的點: 列、行當兩側, 每個點是一條邊。黑白格 / 奇偶互斥時選最多 → 最大獨立集
+\tg{搭配} Hopcroft-Karp 或 Dinic
+\thm{路徑覆蓋} DAG 用最少幾條點不重複的路徑蓋住所有點 $=n-$ 最大匹配 (每點拆左右, 邊 $u\to v$ 連左 $u$、右 $v$)
+\thm{Dilworth} 序列最少拆成幾條「不上升」子序列 = 最長嚴格遞增子序列長度
+\tg{認題} 攔截飛彈、最少幾條遞減的隊伍
+\tg{搭配} LIS
+\thm{最大流最小割} 最大流 = 最小割 (拿掉後 $s,t$ 不連通的邊, 容量和最小)。$s$--$t$ 最多幾條邊不重複的路徑 = 每邊容量 1 的最大流
+\tg{做法} Dinic 跑完 \texttt{lv[x]>=0} 的點在 $S$ 側, 跨到另一側的邊就是割
+\thm{最大權閉合子圖} 選 $u$ 就必須選 $v$, 點有正負權, 求選出的最大總權
+\tg{認題} 做專案要先買工具、選了 A 就一定要選 B
+\tg{建圖} $s\to$ 正權點 (容量 $w$), 負權點 $\to t$ (容量 $-w$), $u\to v$ 容量 $\infty$。答案 = 正權總和 $-$ 最小割
+\end{thms}
+
+\subsection{Math \& Geometry}
+\begin{thms}
+\thm{貝祖} $ax+by=c$ 有整數解 $\iff \gcd(a,b)\mid c$。一組解: exgcd 的解乘 $c/g$ ($g=\gcd$)
+\tg{通解} $x+t\cdot b/g,\ y-t\cdot a/g$；最小非負 $x$: 對 $b/g$ 取模
+\thm{模運算} 加減乘可隨時取模；除法乘反元素 ($p$ 質數: $a^{-1}=a^{p-2}$)；減完要 $(x\%p+p)\%p$
+\tg{注意} 比大小、取 max 不能在取模後做
+\thm{期望值線性} $E[X+Y]=E[X]+E[Y]$, 不需要獨立
+\tg{做法} 答案拆成很多「指示變數」(事件發生記 1), 期望 = 各事件機率總和
+\tg{例} 成功率 $p$ 的事做到成功, 期望 $1/p$ 次。集滿 $n$ 種卡: $n(1+\frac12+\dots+\frac1n)$
+\thm{排序不等式} 兩數列同順序配對時乘積和最大, 反順序時最小
+\tg{用途} 貪心「大配大」、「小配大」的證明；一般貪心用交換論證: 相鄰兩個交換不會更好
+\thm{絕對值和} $\sum|a_i-x|$ 最小: $x$ 取中位數；$\sum(a_i-x)^2$ 最小: $x$ 取平均
+\thm{距離轉換} 曼哈頓 $|dx|+|dy|=\max(|dx'|,|dy'|)$, 其中 $(x',y')=(x+y,\ x-y)$
+\tg{用途} 曼哈頓最遠點對: 轉換後兩維各取 max$-$min
+\thm{Nim} 每堆石頭 xor 起來 $=0$ 先手必敗, 否則必勝。對稱的遊戲常可「模仿對手」
+\tg{做法} 規則複雜時先寫暴力 DP 跑小的 $n$ 找規律
+\thm{二分答案} 「可行」對答案單調才能二分。最大化最小值、最小化最大值多半是這類
+\thm{Pick} 頂點都在格點的簡單多邊形: $A=i+b/2-1$ ($i$: 內部格點數, $b$: 邊上格點數)
+\tg{做法} 線段上格點 (含兩端) $\gcd(|dx|,|dy|)+1$, $b=\sum\gcd$；$i=(2A-b+2)/2$, $2A$ 用整數叉積算
+\end{thms}
+\endgroup

@@ -68,4 +68,17 @@ struct SegTree {
         return pull(qry(ql, qr, id * 2, l, m),
                     qry(ql, qr, id * 2 + 1, m + 1, r));
     }
+    // 線段樹二分: [ql, n] 中第一個 >= x 的位置, 沒有回傳 -1
+    // 找 <= x 改用 mn; 找最後一個: 先走右子樹
+    int first_ge(int ql, int x,
+                 int id = 1, int l = 1, int r = -1) {
+        if(r == -1) r = n;
+        if(r < ql || t[id].mx < x) return -1;
+        if(l == r) return l;
+        push(id, l, r);
+        int m = (l + r) / 2;
+        int res = first_ge(ql, x, id * 2, l, m);
+        return res != -1 ? res
+                         : first_ge(ql, x, id * 2 + 1, m + 1, r);
+    }
 };

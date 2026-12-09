@@ -27,7 +27,7 @@
 | 2026-10-18 | NCPC Final | 23 | 3 / 14 | 428 | Honorable Mention | [PDF](<Codebook(NCPC Final).pdf>) |
 | 2026-11-29 | Codewars | 19 | 13 / 18 | 753 | — | — |
 | 2026-12-11 | ICPC Asia Danang | — | — | — | — | [PDF](<Codebook(Danang).pdf>) |
-| 2026-12-13 | ICPC Asia Yunlin | — | — | — | — | — |
+| 2026-12-13 | ICPC Asia Yunlin | — | — | — | — | [PDF](<Codebook(Yunlin).pdf>) |
 
 ## Virtual Contests
 

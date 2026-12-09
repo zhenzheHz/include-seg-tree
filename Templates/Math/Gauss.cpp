@@ -31,6 +31,17 @@ struct Frac { // 分數, 分母恆正 (中間用 __int128)
 // 反矩陣: a = [A | I], m = n, rank == n 時右半即為 A^-1
 // 用 double 時把 == T(0) 改成 fabs(x) < eps, 並選絕對值最大的主元
 template<class T>
+// mod p 版本: using T = Mint; (det 取模, 矩陣樹定理 / LGV 用)
+struct Mint {
+    static constexpr int P = 998244353; // 需為質數
+    int v;
+    Mint(int x = 0) : v((x % P + P) % P) {}
+    Mint operator+(Mint o) const { return Mint(v + o.v); }
+    Mint operator-(Mint o) const { return Mint(v - o.v); }
+    Mint operator*(Mint o) const { return Mint((__int128)v * o.v % P); }
+    Mint operator/(Mint o) const { return *this * Mint(mpow(o.v, P - 2, P)); }
+    bool operator==(Mint o) const { return v == o.v; }
+};
 int gauss(vector<vector<T>> &a, int m, T &det) {
     int n = a.size(), r = 0; det = T(1);
     for(int c = 0; c < m && r < n; c++) {

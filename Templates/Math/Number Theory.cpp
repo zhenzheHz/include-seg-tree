@@ -22,16 +22,17 @@ pair<int, int> crt(int r1, int m1, int r2, int m2) {
     int k = (__int128)((r2 - r1) / g) * x % (m2 / g);
     return {(((__int128)k * m1 + r1) % l + l) % l, l};
 }
-// 線性篩: lp[i] 最小質因數, phi[i], 質數表 pr
-int lp[MAXN], phi[MAXN]; vector<int> pr;
+// 線性篩: lp[i] 最小質因數, phi[i], mu[i] (Mobius), 質數表 pr
+int lp[MAXN], phi[MAXN], mu[MAXN]; vector<int> pr;
 void sieve(int n) {
-    phi[1] = 1;
+    phi[1] = mu[1] = 1;
     for(int i = 2; i <= n; i++) {
-        if(!lp[i]) lp[i] = i, phi[i] = i - 1, pr.push_back(i);
+        if(!lp[i]) lp[i] = i, phi[i] = i - 1, mu[i] = -1, pr.push_back(i);
         for(int p : pr) {
             if(p > lp[i] || i * p > n) break;
             lp[i * p] = p;
             phi[i * p] = phi[i] * (i % p ? p - 1 : p);
+            mu[i * p] = i % p ? -mu[i] : 0;
         }
     }
 }

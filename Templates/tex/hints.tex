@@ -31,6 +31,21 @@
 \item 「對每個 $x$ 求答案」太慢: 反過來對每個 $y$ 算它影響哪些 $x$
 \end{itemize}
 
+\subsection{Border / KMP 性質}
+\begin{itemize}[leftmargin=1em,nosep]
+\item $S[1..i]$ 的所有 border: $\pi(i), \pi(\pi(i)), \dots, 0$；最短週期 $p=n-\pi(n)$, $p\mid n$ 時 $S$ 是循環串
+\item 合法 $\pi$: $\pi(1)=0$, $\pi(i)>0$ 時 $\pi(i)-1$ 必在 $i-1$ 的 border 鏈上
+\item 由 $\pi$ 反推: $\pi(i)>0$ 則 $s_i=s_{\pi(i)}$；且 $s_i$ 須異於 $i-1$ 鏈上所有 $j>\pi(i)-1$ 的 $s_{j+1}$ ($\pi(i)=0$ 時含 $j=0$)
+\item Failure tree: $i$ 的父親為 $\pi(i)$；前綴 $j$ 是前綴 $i$ 的 border $\iff$ $j$ 為 $i$ 的祖先
+\end{itemize}
+
+\subsection{其他觀察}
+\begin{itemize}[leftmargin=1em,nosep]
+\item 點「隨機均勻分布」: 切格子分桶, 只看附近格子；小範圍 ($N\le 6$, $n\le 17$) 是排列 / 子集 DP 的提示
+\item 圖保證是區間圖 / 弦圖: 最大團 = 色數, 用 MCS；夾值 $\min(H,\max(0,h+d))$ 可合成
+\item 輸出陷阱: $0^0=1$、\texttt{-0.00} 要印 \texttt{0.00}、四捨五入用 $\lfloor x+0.5\rfloor$
+\end{itemize}
+
 \subsection{WA / TLE 檢查}
 \begin{itemize}[leftmargin=1em,nosep]
 \item 多筆測資: 每筆都要清空 (只清到 $n$, 不要 memset 整個大陣列)
